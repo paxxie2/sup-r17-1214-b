@@ -50,4 +50,17 @@ export const importRows = (rows) => {
   return { version: 2, ids, total, rejected };
 };
 
+/**
+ * Number of unique accepted ids under the `importRows` rules.
+ *
+ * Delegates to `importRows` so the acceptance rules cannot drift: invalid rows
+ * (including `null`) and later duplicates of an already accepted id are not
+ * counted, while refunds (negative integer `cents`) are accepted like any other
+ * valid row. Non-array input counts as 0.
+ *
+ * @param {Array<unknown>} rows
+ * @returns {number}
+ */
+export const acceptedCount = (rows) => importRows(rows).ids.length;
+
 export default importRows;
