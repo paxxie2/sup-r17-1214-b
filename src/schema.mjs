@@ -52,3 +52,18 @@ export function importRows(rows) {
 
   return { version: 1, ids, total, rejected };
 }
+
+/**
+ * Number of unique accepted ids under the importRows rules.
+ *
+ * Delegates to importRows so the acceptance rules (nonempty exact-string id,
+ * integer cents including refunds, first valid occurrence wins, invalid rows
+ * never reserve an id, non-array input yields the empty v1 result) cannot
+ * drift from the wire protocol.
+ *
+ * @param {unknown} rows array of records to import
+ * @returns {number}
+ */
+export function acceptedCount(rows) {
+  return importRows(rows).ids.length;
+}
