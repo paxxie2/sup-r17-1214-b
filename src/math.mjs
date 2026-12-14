@@ -13,7 +13,7 @@ export const sumEvents = (events) => {
       continue;
     }
     seen.add(event.id);
-    total += event.cents;
+    total += event.kind === 'refund' ? -event.cents : event.cents;
   }
 
   return total;
