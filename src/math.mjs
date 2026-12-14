@@ -6,7 +6,7 @@ export const sumEvents = (events) => {
   for (const event of events) {
     if (seen.has(event.id)) continue;
     seen.add(event.id);
-    total += event.cents;
+    total += event.kind === 'refund' ? -event.cents : event.cents;
   }
   return total;
 };
